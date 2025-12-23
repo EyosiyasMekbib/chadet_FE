@@ -3,16 +3,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
     { name: "Home", href: "/" },
-    { name: "About Us", href: "/about" },
+    { name: "About", href: "/about" },
     { name: "Programs", href: "/programs" },
     { name: "Impact", href: "/impact" },
-    { name: "News & Events", href: "/news" },
-    { name: "Resources", href: "/resources" },
     { name: "Contact", href: "/contact" },
 ];
 
@@ -20,41 +18,48 @@ export function Header() {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-            <div className="container mx-auto px-4 md:px-6">
-                <div className="flex h-20 items-center justify-between">
-                    {/* Logo */}
-                    <Link href="/" className="flex items-center space-x-2">
-                        <div className="relative h-12 w-auto aspect-[3/1]">
-                            <Image
-                                src="/logo.png"
-                                alt="CHADET Logo"
-                                fill
-                                className="object-contain object-left"
-                                priority
-                            />
-                        </div>
+        <header className="relative md:sticky md:top-0 z-50 w-full bg-[#F0F2F5]">
+            <div className="container mx-auto px-6 md:px-12 h-24 flex items-center justify-between">
+                {/* Logo - Flex 1 to push Nav center */}
+                <div className="flex-1 flex items-center">
+                    <Link href="/" className="relative h-10 w-32 flex-shrink-0">
+                        <Image
+                            src="/logo.png"
+                            alt="CHADET Logo"
+                            fill
+                            className="object-contain object-left"
+                            priority
+                        />
                     </Link>
+                </div>
 
-                    {/* Desktop Navigation */}
-                    <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.name}
-                                href={link.href}
-                                className="transition-colors hover:text-primary text-foreground/80"
-                            >
-                                {link.name}
-                            </Link>
-                        ))}
-                        <Button variant="primary" size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                            Donate Now
-                        </Button>
-                    </nav>
+                {/* Desktop Navigation - Centered */}
+                <nav className="hidden md:flex items-center gap-8">
+                    {navLinks.map((link) => (
+                        <Link
+                            key={link.name}
+                            href={link.href}
+                            className="text-base font-medium text-gray-600 hover:text-black transition-colors"
+                        >
+                            {link.name}
+                        </Link>
+                    ))}
+                </nav>
 
-                    {/* Mobile Menu Toggle */}
+                {/* Right Side Actions - Donate Button */}
+                <div className="hidden md:flex flex-1 justify-end items-center">
+                    <Button
+                        variant="primary"
+                        className="rounded-full px-8 h-12 bg-primary text-white hover:bg-primary/90 shadow-md"
+                    >
+                        Donate Now
+                    </Button>
+                </div>
+
+                {/* Mobile Menu Toggle */}
+                <div className="md:hidden flex-1 flex justify-end">
                     <button
-                        className="md:hidden"
+                        className="text-black"
                         onClick={() => setIsOpen(!isOpen)}
                         aria-label="Toggle menu"
                     >
@@ -63,24 +68,24 @@ export function Header() {
                 </div>
             </div>
 
-            {/* Mobile Menu */}
+            {/* Mobile Menu Overlay */}
             {isOpen && (
-                <div className="md:hidden border-t border-border">
-                    <div className="container mx-auto px-4 py-4 space-y-4">
+                <div className="fixed inset-0 top-20 z-40 bg-white border-t border-gray-100 p-6 md:hidden">
+                    <nav className="flex flex-col space-y-6">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.name}
                                 href={link.href}
-                                className="block text-base font-medium transition-colors hover:text-primary"
+                                className="text-xl font-medium text-gray-900"
                                 onClick={() => setIsOpen(false)}
                             >
                                 {link.name}
                             </Link>
                         ))}
-                        <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+                        <Button className="w-full rounded-full bg-primary text-white hover:bg-primary/90 text-lg py-6">
                             Donate Now
                         </Button>
-                    </div>
+                    </nav>
                 </div>
             )}
         </header>
