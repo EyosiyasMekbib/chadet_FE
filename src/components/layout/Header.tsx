@@ -11,6 +11,8 @@ const navLinks = [
     { name: "About", href: "/about" },
     { name: "Programs", href: "/programs" },
     { name: "Impact", href: "/impact" },
+    { name: "Resources", href: "/resources" },
+    { name: "Work With Us", href: "/careers" },
     { name: "Contact", href: "/contact" },
 ];
 

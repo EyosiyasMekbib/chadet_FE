@@ -54,10 +54,11 @@ export function Footer() {
                     <div>
                         <h3 className="font-semibold mb-4 text-foreground">Our Focus</h3>
                         <ul className="space-y-2 text-sm text-muted-foreground">
-                            <li><Link href="/programs/child-protection" className="hover:text-primary">Child Protection</Link></li>
-                            <li><Link href="/programs/education" className="hover:text-primary">Quality Education</Link></li>
-                            <li><Link href="/programs/livelihoods" className="hover:text-primary">Livelihoods</Link></li>
+                            <li><Link href="/programs/child-safeguarding" className="hover:text-primary">Child Protection</Link></li>
+                            <li><Link href="/programs/education-ecd" className="hover:text-primary">Quality Education</Link></li>
+                            <li><Link href="/programs/livelihoods" className="hover:text-primary">Livelihood</Link></li>
                             <li><Link href="/programs/girls-education" className="hover:text-primary">Girls' Education</Link></li>
+                            <li><Link href="/programs/capacity-development" className="hover:text-primary">Capacity Building</Link></li>
                         </ul>
                     </div>
 
