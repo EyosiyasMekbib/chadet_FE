@@ -57,7 +57,7 @@ export function Footer() {
                             <li><Link href="/programs/child-safeguarding" className="hover:text-primary">Child Protection</Link></li>
                             <li><Link href="/programs/education-ecd" className="hover:text-primary">Quality Education</Link></li>
                             <li><Link href="/programs/livelihoods" className="hover:text-primary">Livelihood</Link></li>
-                            <li><Link href="/programs/girls-education" className="hover:text-primary">Girls' Education</Link></li>
+                            <li><Link href="/programs/girls-education" className="hover:text-primary">Girls&apos; Education</Link></li>
                             <li><Link href="/programs/capacity-development" className="hover:text-primary">Capacity Building</Link></li>
                         </ul>
                     </div>
@@ -83,7 +83,7 @@ export function Footer() {
                 </div>
 
                 <div className="border-t border-border mt-12 pt-8 text-center text-sm text-muted-foreground">
-                    <p>© {new Date().getFullYear()} CHADET. All rights reserved.</p>
+                    <p>© {new Date().getFullYear()} CHADET. All rights reserved. Supporting CHADET&apos;s mission.</p>
                 </div>
             </div>
         </footer>

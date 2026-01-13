@@ -11,8 +11,35 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "CHADET - Child Development and Transformation",
-  description: "Empowering children and communities in Ethiopia through protection, education, and livelihood support.",
+  title: {
+    default: "CHADET - Child Development and Transformation",
+    template: "%s | CHADET"
+  },
+  description: "Empowering children and communities in Ethiopia through protection, education, and livelihood support since 1995.",
+  keywords: ["NGO", "Ethiopia", "Child Protection", "Education", "Charity", "CHADET"],
+  authors: [{ name: "CHADET" }],
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://chadet.org",
+    title: "CHADET - Child Development and Transformation",
+    description: "Empowering children and communities in Ethiopia through protection, education, and livelihood support.",
+    siteName: "CHADET",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "CHADET Impact",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CHADET",
+    description: "Empowering children and communities in Ethiopia.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function RootLayout({

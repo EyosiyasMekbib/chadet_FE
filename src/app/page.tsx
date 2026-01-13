@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, MoveRight, Users, BookOpen, Heart, Activity } from "lucide-react";
+import { ArrowRight, MoveRight, Heart, BookOpen } from "lucide-react";
 
 export default function Home() {
   return (
@@ -25,9 +25,11 @@ export default function Home() {
             </p>
 
             <div className="flex items-center gap-6">
-              <Button className="rounded-lg h-14 w-40 bg-white text-primary hover:bg-white/90 font-bold text-lg shadow-xl">
-                {/* Placeholder for the white button shape in image */}
-              </Button>
+              <Link href="/get-involved">
+                <Button className="rounded-full h-14 px-10 bg-white text-primary hover:bg-white/90 font-bold text-lg shadow-xl">
+                  Donate Now
+                </Button>
+              </Link>
               <Link href="/about" className="flex items-center text-white text-lg font-medium hover:underline underline-offset-4 group">
                 Who We Are <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
@@ -158,7 +160,7 @@ export default function Home() {
                   <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
                   <span className="text-xs font-bold text-primary uppercase">Live Project</span>
                 </div>
-                <p className="font-bold text-foreground">Girls' Education Challenge</p>
+                <p className="font-bold text-foreground">Girls&apos; Education Challenge</p>
                 <p className="text-sm text-muted-foreground">Amhara Region, Ethiopia</p>
               </div>
             </div>

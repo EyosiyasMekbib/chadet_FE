@@ -1,60 +1,83 @@
 import { PageHeader } from "@/components/layout/PageHeader";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Heart, BookOpen, Users, Lightbulb, GraduationCap, Network } from "lucide-react";
+import { ArrowRight, Heart, BookOpen, Users, Lightbulb, GraduationCap, Network, Activity } from "lucide-react";
 import Link from "next/link";
+import { fetchAPI } from "@/lib/strapi";
 
-const programs = [
+// Static fallback data
+const staticPrograms = [
     {
         title: "Child Safeguarding and Protection",
         slug: "child-safeguarding",
         description: "Establishing community-based structures to protect children from abuse, exploitation, and neglect.",
-        icon: Heart,
-        color: "text-red-600",
-        bgColor: "bg-red-50"
+        icon: "Heart"
     },
     {
         title: "Education and Early Childhood Development",
         slug: "education-ecd",
         description: "Improving access to quality inclusive education and early childhood care for vulnerable children.",
-        icon: BookOpen,
-        color: "text-blue-600",
-        bgColor: "bg-blue-50"
+        icon: "BookOpen"
     },
     {
         title: "Girls’ Education",
         slug: "girls-education",
         description: "Tackling barriers to girls' education through material support, tutorial classes, and community awareness.",
-        icon: GraduationCap,
-        color: "text-purple-600",
-        bgColor: "bg-purple-50"
+        icon: "GraduationCap"
     },
     {
         title: "Livelihoods and Economic Empowerment",
         slug: "livelihoods",
         description: "Empowering families with income-generating activities and VSLA groups to sustainably support their children.",
-        icon: Users,
-        color: "text-green-600",
-        bgColor: "bg-green-50"
+        icon: "Users"
     },
     {
         title: "Capacity Development",
         slug: "capacity-development",
         description: "Strengthening the capacity of CSOs, government partners, and community groups.",
-        icon: Lightbulb,
-        color: "text-yellow-600",
-        bgColor: "bg-yellow-50"
+        icon: "Lightbulb"
     },
     {
         title: "Research and Networking",
         slug: "research-networking",
         description: "Conducting evidence-based research and building networks to advocate for child rights.",
-        icon: Network,
-        color: "text-indigo-600",
-        bgColor: "bg-indigo-50"
+        icon: "Network"
     }
 ];
 
-export default function ProgramsPage() {
+// Icon mapping
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const IconMap: Record<string, any> = {
+    Heart,
+    BookOpen,
+    GraduationCap,
+    Users,
+    Lightbulb,
+    Network,
+    Activity // Default fallback
+};
+
+async function getPrograms() {
+    try {
+        const res = await fetchAPI("/programs", { populate: "*" });
+        if (res.data && res.data.length > 0) {
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            return res.data.map((item: any) => ({
+                title: item.title,
+                slug: item.slug,
+                description: item.description,
+                icon: item.icon || "Activity"
+            }));
+        }
+        return [];
+    } catch (error) {
+        // console.error("CMS not reachable, using static data");
+        return [];
+    }
+}
+
+export default async function ProgramsPage() {
+    const apiPrograms = await getPrograms();
+    const programs = apiPrograms.length > 0 ? apiPrograms : staticPrograms;
+
     return (
         <div>
             <PageHeader
@@ -64,8 +87,9 @@ export default function ProgramsPage() {
 
             <section className="py-20 container mx-auto px-6">
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {programs.map((program) => {
-                        const Icon = program.icon;
+                    {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+                    {programs.map((program: any) => {
+                        const Icon = IconMap[program.icon] || IconMap.Activity;
                         return (
                             <Link
                                 href={`/programs/${program.slug}`}

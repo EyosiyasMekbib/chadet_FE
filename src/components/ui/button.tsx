@@ -3,7 +3,7 @@ import * as React from "react"
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'link';
-    size?: 'sm' | 'md' | 'lg';
+    size?: 'sm' | 'md' | 'lg' | 'icon';
 }
 
 export function Button({
@@ -26,6 +26,7 @@ export function Button({
         sm: "h-9 px-3 text-sm",
         md: "h-10 py-2 px-4",
         lg: "h-11 px-8 text-lg",
+        icon: "h-10 w-10",
     };
 
     return (

@@ -3,32 +3,45 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle2, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { fetchAPI } from "@/lib/strapi";
+import ReactMarkdown from 'react-markdown';
 
-// Placeholder data - In real app, this would come from Strapi based on the slug
-const programsData: Record<string, any> = {
-    "education-ecd": {
-        title: "Education and Early Childhood Development",
-        description: "Improving access to quality inclusive education and early childhood care for vulnerable children.",
-        objectives: [
-            "Increase enrollment and retention in primary schools",
-            "Improve quality of education through teacher training",
-            "Expand access to Early Childhood Care and Education (ECCE)"
-        ],
-        activities: [
-            "Construction and renovation of classrooms",
-            "Provision of scholastic materials",
-            "Training for teachers and PTA members",
-            "School feeding programs"
-        ]
-    },
-    "child-safeguarding": {
-        title: "Child Safeguarding and Protection",
-        description: "Establishing community-based structures to protect children from abuse, exploitation, and neglect.",
-        objectives: ["Strengthen community child protection mechanisms", "Provide psychosocial support"],
-        activities: ["Training community groups", "Legal aid support"]
+async function getProgram(slug: string) {
+    try {
+        const res = await fetchAPI("/programs", {
+            filters: {
+                slug: {
+                    $eq: slug
+                }
+            },
+            populate: "*"
+        });
+
+        if (res.data && res.data.length > 0) {
+            return res.data[0];
+        }
+        return null;
+    } catch (e) {
+        return null;
     }
-    // ... others would be here
-};
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+    const slug = (await params).slug;
+    const program = await getProgram(slug);
+
+    if (!program) return { title: "Program Not Found" };
+
+    return {
+        title: program.title,
+        description: program.description,
+        openGraph: {
+            title: program.title,
+            description: program.description,
+            // images: [getStrapiMedia(program.coverImage?.url)]
+        }
+    };
+}
 
 export default async function ProgramDetailPage({
     params,
@@ -36,21 +49,17 @@ export default async function ProgramDetailPage({
     params: Promise<{ slug: string }>;
 }) {
     const slug = (await params).slug;
-    const program = programsData[slug];
+    const program = await getProgram(slug);
 
-    // Fallback for demo purposes if slug doesn't match dummy data
-    const displayProgram = program || {
-        title: slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-        description: "Detailed description of this program goes here. This content will eventually be managed via the Strapi CMS.",
-        objectives: ["Objective 1 placeholder", "Objective 2 placeholder"],
-        activities: ["Activity 1 placeholder", "Activity 2 placeholder"]
-    };
+    if (!program) {
+        notFound();
+    }
 
     return (
         <div>
             <PageHeader
-                title={displayProgram.title}
-                description={displayProgram.description}
+                title={program.title}
+                description={program.description}
             />
 
             <div className="container mx-auto px-6 py-16">
@@ -61,37 +70,32 @@ export default async function ProgramDetailPage({
                 <div className="grid md:grid-cols-3 gap-12">
                     {/* Main Content */}
                     <div className="md:col-span-2 space-y-12">
-                        <section>
+                        <section className="prose prose-lg prose-headings:font-bold prose-headings:text-foreground prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground max-w-none">
                             <h2 className="text-2xl font-bold mb-4">Program Overview</h2>
-                            <p className="text-muted-foreground leading-relaxed">
-                                {displayProgram.description}
-                                <br /><br />
-                                (Detailed content placeholder: This section will contain the full narrative of the program, explaining the context, the specific challenges being addressed in the implementation areas, and the strategic approach CHADET is taking.)
-                            </p>
+                            <p>{program.description}</p>
                         </section>
 
-                        <section>
-                            <h2 className="text-2xl font-bold mb-4">Key Objectives</h2>
-                            <ul className="grid gap-3">
-                                {displayProgram.objectives.map((obj: string, i: number) => (
-                                    <li key={i} className="flex items-start">
-                                        <CheckCircle2 className="h-5 w-5 text-primary mr-3 shrink-0 mt-1" />
-                                        <span className="text-gray-700">{obj}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </section>
+                        {/* Objectives Section - Rendering Markdown */}
+                        {program.objectives && (
+                            <section>
+                                <h2 className="text-2xl font-bold mb-4">Key Objectives & Policy</h2>
+                                <div className="prose prose-blue prose-p:text-gray-700 prose-li:text-gray-700 max-w-none">
+                                    <ReactMarkdown>{program.objectives}</ReactMarkdown>
+                                </div>
+                            </section>
+                        )}
 
-                        <section>
-                            <h2 className="text-2xl font-bold mb-4">Key Activities</h2>
-                            <div className="bg-gray-50 rounded-xl p-6 border border-gray-100">
-                                <ul className="list-disc list-inside space-y-2 text-gray-700">
-                                    {displayProgram.activities.map((act: string, i: number) => (
-                                        <li key={i}>{act}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </section>
+                        {/* Activities Section - Rendering Markdown */}
+                        {program.activities && (
+                            <section>
+                                <h2 className="text-2xl font-bold mb-4">Key Activities</h2>
+                                <div className="bg-gray-50 rounded-xl p-8 border border-gray-100">
+                                    <div className="prose prose-blue prose-p:text-gray-700 prose-li:text-gray-700 max-w-none">
+                                        <ReactMarkdown>{program.activities}</ReactMarkdown>
+                                    </div>
+                                </div>
+                            </section>
+                        )}
                     </div>
 
                     {/* Sidebar */}
@@ -101,11 +105,11 @@ export default async function ProgramDetailPage({
                             <div className="space-y-4 text-sm">
                                 <div>
                                     <p className="text-gray-500">Geographic Coverage</p>
-                                    <p className="font-medium">Oromia, Amhara, Addis Ababa</p>
+                                    <p className="font-medium">{program.location || "Oromia, Amhara, Addis Ababa"}</p>
                                 </div>
                                 <div>
                                     <p className="text-gray-500">Beneficiaries</p>
-                                    <p className="font-medium">Children, Youth, Women</p>
+                                    <p className="font-medium">{program.beneficiaries || "Children, Youth, Women"}</p>
                                 </div>
                             </div>
                         </div>
@@ -115,7 +119,9 @@ export default async function ProgramDetailPage({
                             <p className="text-sm text-gray-600 mb-6">
                                 Your donation directly impacts the success of this initiative.
                             </p>
-                            <Button className="w-full">Donate Now</Button>
+                            <Link href="/get-involved">
+                                <Button className="w-full">Donate Now</Button>
+                            </Link>
                         </div>
                     </div>
                 </div>

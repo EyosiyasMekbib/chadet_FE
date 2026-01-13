@@ -69,7 +69,7 @@ export default function CareersPage() {
                     </div>
 
                     <div className="mt-12 p-6 bg-blue-50 rounded-xl border border-blue-100 text-center">
-                        <h3 className="font-bold text-blue-900 mb-2">Don't see a matching role?</h3>
+                        <h3 className="font-bold text-blue-900 mb-2">Don&apos;t see a matching role?</h3>
                         <p className="text-blue-700 mb-4">
                             We are always looking for talented volunteers and interns.
                         </p>
